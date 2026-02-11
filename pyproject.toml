@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_globus-labs-science-mcps"
+version = "0.1.0"
+description = "Globus Transfer MCP Server - Enable Claude and other AI assistants to interact with Globus services for data transfer"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Globus Labs", email = "support@globus.org"}
+]
+keywords = ["mcp", "model-context-protocol", "globus", "transfer"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "fastmcp>=0.1.0",
+    "globus-sdk>=3.0.0",
+]
+
+[project.scripts]
+globus-transfer-mcp = "mcps.globus.transfer_server:main"
+
+[project.urls]
+Homepage = "https://github.com/globus-labs/science-mcps"
+Repository = "https://github.com/globus-labs/science-mcps"
+Issues = "https://github.com/globus-labs/science-mcps/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcps"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/mcps",
+    "/README.md",
+    "/LICENSE",
+]
